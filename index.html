@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OCR Model Assets</title>
+  <style>
+    body {
+      margin: 0;
+      color: #17202a;
+      font: 14px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 28px 36px 22px;
+      border-bottom: 1px solid #d8e0e8;
+      background: #f7f9fb;
+    }
+    main { padding: 28px 36px 44px; }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin-top: 28px; font-size: 18px; }
+    a { color: #0f766e; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    pre {
+      padding: 12px;
+      border: 1px solid #d8e0e8;
+      border-radius: 8px;
+      background: #fbfcfe;
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 18px;
+    }
+    th, td {
+      border-bottom: 1px solid #d8e0e8;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #f7f9fb; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #0f766e;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>OCR Model Assets</h1>
+    <p>Downloadable model artifacts for the top two offline OCR runs: PaddleOCR-VL 1.6 full-pipeline constrained and regular PaddleOCR PP-OCRv6 small rotation sweep.</p>
+  </header>
+  <main>
+    <p><strong>PaddleOCR-VL full snapshot check:</strong> the VL tarball contains <code>PaddleOCR-VL-1.6-0.9B</code>, <code>PP-DocLayoutV3</code>, <code>PP-LCNet_x1_0_doc_ori</code>, <code>UVDoc</code>, and <code>bundle-manifest.json</code>.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>File</th>
+          <th>Description</th>
+          <th>SHA-256</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a class="button" href="paddleocr-vl-1.6-full-snapshot.tar.gz" download>Download Snapshot</a></td>
+          <td>Full PaddleOCR-VL 1.6 offline snapshot tarball.</td>
+          <td><code>da562258d4436e68272cbb4da8af4fc8687d340be2b2674d23eea36d4d148269</code></td>
+        </tr>
+        <tr>
+          <td><a class="button" href="download-paddleocr-vl-1.6.py" download>Download Script</a></td>
+          <td>Python script for downloading/recreating the full snapshot.</td>
+          <td><code>a6aeb4f9c91902e8e1e7737136a05bbbf140d38dd3d15b558c5b6008bb6a3bdf</code></td>
+        </tr>
+        <tr>
+          <td><a class="button" href="paddleocr-v6-small-rotation-sweep-assets.tar.gz" download>Download PP-OCRv6 Small Assets</a></td>
+          <td>Regular PaddleOCR assets used by <code>20260613T-paddleocr-v6-small-no-orientation-rotation-sweep-v2</code>: <code>PP-OCRv6_small_det</code> and <code>PP-OCRv6_small_rec</code>.</td>
+          <td><code>7b5a9e15455e329c0fed9a0d457a434dd4789a26032c478a6f3eb139c23e85b4</code></td>
+        </tr>
+        <tr>
+          <td><a class="button" href="download-paddleocr-v6-small-assets.py" download>Download PP-OCRv6 Script</a></td>
+          <td>Python script for recreating the regular PaddleOCR PP-OCRv6 small model cache.</td>
+          <td><code>02eec7082a02dd602b24149e2e6cce2162679b322084dbaa2c74a76b5d1d1a13</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Verify</h2>
+    <pre>cd eval/reports/downloads/paddleocr-vl-1.6-model-assets
+shasum -a 256 -c SHA256SUMS.txt</pre>
+
+    <h2>Unpack PaddleOCR-VL</h2>
+    <pre>mkdir -p /Users/952657/Projects/receipt-lens-models/transformers
+tar -xzf paddleocr-vl-1.6-full-snapshot.tar.gz -C /Users/952657/Projects/receipt-lens-models/transformers</pre>
+
+    <h2>Unpack Regular PaddleOCR PP-OCRv6 Small</h2>
+    <pre>mkdir -p /Users/952657/Projects/receipt-lens-models/paddleocr/3.7.0/.paddlex
+tar -xzf paddleocr-v6-small-rotation-sweep-assets.tar.gz
+cp -R paddleocr-v6-small-rotation-sweep-assets/official_models /Users/952657/Projects/receipt-lens-models/paddleocr/3.7.0/.paddlex/</pre>
+  </main>
+</body>
+</html>

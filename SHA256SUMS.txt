@@ -1,0 +1,4 @@
+da562258d4436e68272cbb4da8af4fc8687d340be2b2674d23eea36d4d148269  paddleocr-vl-1.6-full-snapshot.tar.gz
+a6aeb4f9c91902e8e1e7737136a05bbbf140d38dd3d15b558c5b6008bb6a3bdf  download-paddleocr-vl-1.6.py
+7b5a9e15455e329c0fed9a0d457a434dd4789a26032c478a6f3eb139c23e85b4  paddleocr-v6-small-rotation-sweep-assets.tar.gz
+02eec7082a02dd602b24149e2e6cce2162679b322084dbaa2c74a76b5d1d1a13  download-paddleocr-v6-small-assets.py
